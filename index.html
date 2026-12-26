@@ -66,6 +66,10 @@
     .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
     .grid figure { margin: 0; background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden; }
     .grid img { display: block; width: 100%; height: auto; aspect-ratio: 16/10; object-fit: cover; transition: .2s; }
+    /* One native link per card: its visible caption is a tap target too. */
+    .grid figure { position: relative; }
+    .grid a::after { content: ""; position: absolute; inset: 0; border-radius: var(--radius); }
+    .grid a:focus-visible::after { outline: 3px solid var(--primary); outline-offset: -4px; }
     .grid a:hover img { opacity: .85; }
     .grid figcaption { padding: 9px 12px; font-size: 13px; color: var(--muted); }
     .grid figcaption b { color: var(--fg); }
